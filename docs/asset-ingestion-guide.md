@@ -3,6 +3,20 @@
 This project now has a real 360 viewer shell and a stylized 3D concept-car stage.
 To turn it into a true Tiggo viewer, we need real source assets.
 
+## Status — what has actually landed
+
+| Folder | State |
+| --- | --- |
+| `raw/` | `tiggo-7-csh-official-front-left.jpg` — official Chery Tiggo 7 CSH render, front-left 3/4, silver paint, green "TIGGO 7 \| CSH" plate, 930 × 620. User-supplied 2026-12-24; source page unstated. **In use as-is**: the app points at this path directly (`officialCar.src` in `app/lib/showcase-data.ts`). |
+| `reference/` | `asset-notes.md` — provenance, measured car geometry, licensing note. |
+| `turntable/` | Empty. One frame is not a frame sequence. |
+| `interior/` | Empty. |
+
+One 3/4 view is a still, not a turntable: the viewer uses it in exterior mode and
+lifts the angle slider to a perspective tilt on that single still. The rest of
+this guide is still the plan for the missing angles — none of the frame-stepping
+naming below is wired until real frames exist in `turntable/`.
+
 ## Short truth
 
 If you cannot find source images or a 3D model online, there are still 4 practical ways to become the first:

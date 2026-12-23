@@ -1,21 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
+import CarPlate from "./components/car-plate";
 import HeroStage3D from "./components/hero-stage-3d";
-import TopNav from "./components/top-nav";
+import PaintStatus from "./components/paint-status";
 import {
-  carColors,
   chapterCards,
   featureColumns,
   heroStats,
   microInteractions,
+  officialCar,
   showcaseModes,
   threeDPrep,
-  type CarColor,
   type Mode,
 } from "./lib/showcase-data";
 
@@ -23,20 +21,12 @@ const modeButtonClasses =
   "group relative overflow-hidden rounded-2xl border px-4 py-4 text-left transition duration-300";
 
 export default function Home() {
-  const [activeColor, setActiveColor] = useState<CarColor>(carColors[0]);
   const [activeMode, setActiveMode] = useState<Mode>(showcaseModes[0]);
   const [tilt, setTilt] = useState(0);
   const [evPriority, setEvPriority] = useState(true);
   const [activeDriveMode, setActiveDriveMode] = useState<"Eco" | "Normal" | "Sport">(
     "Eco",
   );
-
-  const carTransform = useMemo(() => {
-    return {
-      transform: `perspective(1200px) rotateY(${tilt}deg) rotateX(${Math.abs(tilt) * 0.1}deg) translateY(${Math.abs(tilt) * -0.22}px)`,
-      filter: `drop-shadow(0 40px 44px rgba(0,0,0,.45)) drop-shadow(0 0 42px ${activeColor.accent}33)`,
-    };
-  }, [activeColor.accent, tilt]);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top_left,rgba(79,124,255,0.16),transparent_28%),radial-gradient(circle_at_top_right,rgba(255,90,200,0.10),transparent_22%),linear-gradient(180deg,#08111e_0%,#060c16_42%,#050911_100%)] text-white">
@@ -134,10 +124,10 @@ export default function Home() {
           <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-sm">
               <h2 className="text-2xl font-semibold tracking-[-0.05em] text-white md:text-3xl">
-                Hero concept viewer
+                Hero on the real render
               </h2>
               <p className="mt-2 text-sm leading-6 text-slate-300">
-                Still pseudo 360, but the role is clearer now: this is the concept viewer that proves hero rhythm, colorway changes, and launch-page energy before the real turntable or 3D model lands.
+                The hero runs on the official Tiggo 7 CSH render: one front-left frame on a studio plate. Tilt is a CSS perspective on that still, not a turntable, and colourway switching waits for more renders.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 text-xs text-sky-100">
@@ -157,39 +147,24 @@ export default function Home() {
           </div>
 
           <div className="relative z-10 mt-6 grid gap-5">
-            <div className="relative grid min-h-[360px] place-items-center overflow-hidden rounded-[2rem] border border-white/8 bg-slate-950/20">
-              <div className="absolute h-[24rem] w-[24rem] rounded-full border border-white/8" />
-              <div className="absolute h-[30rem] w-[30rem] rounded-full border border-dashed border-white/8" />
-              <div className="absolute bottom-10 h-16 w-[70%] rounded-full bg-sky-300/25 blur-2xl" />
-
-              <motion.div
-                key={`${activeColor.name}-${activeMode.id}`}
-                initial={{ opacity: 0.2, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35 }}
-                className="relative w-full max-w-[34rem] px-4"
-                style={carTransform}
-              >
-                <Image
-                  src={activeColor.image}
-                  alt={`Chery Tiggo 7 PHEV in ${activeColor.name}`}
-                  width={1200}
-                  height={640}
-                  priority
-                  className="h-auto w-full object-contain"
-                  unoptimized
-                />
-              </motion.div>
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/8 bg-slate-950/40 p-3 md:p-4">
+              <div className="pointer-events-none absolute inset-x-8 top-4 h-px bg-[linear-gradient(90deg,transparent,rgba(198,221,255,0.5),transparent)]" />
+              <CarPlate
+                priority
+                tilt={tilt}
+                badge={`Official render · ${officialCar.frameLabel}`}
+                caption={`${officialCar.alt}. One frame only — no turntable. ${officialCar.source}`}
+              />
             </div>
 
             <div className="rounded-[1.7rem] border border-white/8 bg-slate-950/40 p-4 md:p-5">
               <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
                 <div>
                   <div className="text-sm font-medium text-white">
-                    Current mood: {activeColor.name} · {activeMode.title}
+                    On stage: {officialCar.paint} · {activeMode.title}
                   </div>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
-                    {activeColor.note} {activeMode.summary}
+                    {activeMode.summary}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/8 bg-white/5 px-3 py-2 text-xs text-slate-300">
@@ -197,48 +172,34 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mt-4 grid gap-3 md:grid-cols-3">
-                {carColors.map((color) => {
-                  const isActive = color.name === activeColor.name;
-                  return (
-                    <button
-                      key={color.name}
-                      onClick={() => setActiveColor(color)}
-                      className={`grid grid-cols-[auto_1fr] items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${
-                        isActive
-                          ? "border-sky-300/40 bg-sky-300/12"
-                          : "border-white/8 bg-white/5 hover:border-white/18 hover:bg-white/8"
-                      }`}
-                    >
-                      <span
-                        className="h-4 w-4 rounded-full border-2 border-white/70 shadow-[0_0_0_4px_rgba(255,255,255,0.05)]"
-                        style={{ background: color.tone }}
-                      />
-                      <span>
-                        <span className="block text-sm font-medium text-white">
-                          {color.name}
-                        </span>
-                        <span className="block text-xs text-slate-400">
-                          {color.note}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+                <div>
+                  <div className="mb-2 text-xs uppercase tracking-[0.18em] text-slate-400">
+                    Paint
+                  </div>
+                  <PaintStatus />
+                </div>
 
-              <div className="mt-4">
-                <label className="mb-2 block text-xs uppercase tracking-[0.18em] text-slate-400">
-                  Pseudo 360 tilt
-                </label>
-                <input
-                  type="range"
-                  min={-24}
-                  max={24}
-                  value={tilt}
-                  onChange={(event) => setTilt(Number(event.target.value))}
-                  className="w-full accent-sky-300"
-                />
+                <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                  <label
+                    htmlFor="hero-tilt"
+                    className="mb-2 block text-xs uppercase tracking-[0.18em] text-slate-400"
+                  >
+                    Perspective tilt
+                  </label>
+                  <input
+                    id="hero-tilt"
+                    type="range"
+                    min={-24}
+                    max={24}
+                    value={tilt}
+                    onChange={(event) => setTilt(Number(event.target.value))}
+                    className="w-full accent-sky-300"
+                  />
+                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                    ±24° of CSS perspective on the single still. There are no side, rear or top frames behind it, so this is not a 360 spin.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -508,7 +469,7 @@ export default function Home() {
           </div>
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-            <HeroStage3D accent={activeColor.accent} modeTitle={activeMode.title} />
+            <HeroStage3D accent={officialCar.accent} modeTitle={activeMode.title} />
             <div className="rounded-[1.75rem] border border-white/9 bg-slate-950/30 p-5">
               <div className="mb-3 inline-flex rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.18em] text-sky-100">
                 3D / 360 prep

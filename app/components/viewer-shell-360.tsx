@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 
-import { carColors } from "@/app/lib/showcase-data";
+import PaintStatus from "@/app/components/paint-status";
+import { officialCar } from "@/app/lib/showcase-data";
 
 type ViewerMode = "exterior" | "cockpit" | "systems";
 
@@ -17,39 +18,45 @@ type Hotspot = {
   y: number;
 };
 
+/**
+ * Exterior hotspot coordinates are percentages of the photo itself (930×620,
+ * 3:2). The image box below is locked to the same 3:2 aspect, so these land on
+ * real features of the render: grille badge, roof panel, near-side headlamp and
+ * the front wheel hub (measured off the photo, not guessed).
+ */
 const hotspotMap: Record<ViewerMode, Hotspot[]> = {
   exterior: [
     {
       id: "camera",
       label: "540°",
       title: "540° panoramic camera",
-      body: "The shell is ready for a future turntable frame sequence where this hotspot can snap to real front, side, and parking-camera views.",
-      x: 70,
-      y: 42,
+      body: "Sits on the grille badge of the real render. The shell is ready for a future turntable frame sequence where this hotspot can snap to real front, side, and parking-camera views.",
+      x: 22,
+      y: 44,
     },
     {
       id: "roof",
       label: "Roof",
       title: "Panoramic sunroof",
-      body: "A premium chapter hotspot for the roofline, light wash, and the more family-friendly comfort story.",
-      x: 50,
-      y: 25,
+      body: "Sits on the roof panel. A premium chapter hotspot for the roofline, light wash, and the more family-friendly comfort story.",
+      x: 67,
+      y: 18,
     },
     {
       id: "rims",
       label: "18”",
       title: "18-inch alloy rims",
-      body: "The architecture supports click-to-focus wheel and lower-body detail zones once real 360 assets arrive.",
-      x: 31,
-      y: 68,
+      body: "Sits on the front wheel hub of the render. The architecture supports click-to-focus wheel and lower-body detail zones once more angles arrive.",
+      x: 57,
+      y: 64,
     },
     {
       id: "lights",
       label: "LED",
       title: "IQ light treatment",
-      body: "This hotspot can later trigger real front-quarter frame swaps, light animations, or a showroom close-up cut.",
-      x: 83,
-      y: 48,
+      body: "Sits on the near-side headlamp. This hotspot can later trigger real front-quarter frame swaps, light animations, or a showroom close-up cut.",
+      x: 43,
+      y: 39,
     },
   ],
   cockpit: [
@@ -108,8 +115,8 @@ const hotspotMap: Record<ViewerMode, Hotspot[]> = {
 
 const modeVisuals: Record<ViewerMode, { src: string; alt: string }> = {
   exterior: {
-    src: carColors[0].image,
-    alt: "Tiggo 7 PHEV exterior concept view",
+    src: officialCar.src,
+    alt: officialCar.alt,
   },
   cockpit: {
     src: "/assets/tiggo/cockpit-hud.svg",
@@ -123,7 +130,6 @@ const modeVisuals: Record<ViewerMode, { src: string; alt: string }> = {
 
 export default function ViewerShell360() {
   const [mode, setMode] = useState<ViewerMode>("exterior");
-  const [activeColor, setActiveColor] = useState(carColors[0]);
   const [angle, setAngle] = useState(8);
   const [activeHotspotId, setActiveHotspotId] = useState(hotspotMap.exterior[0].id);
 
@@ -131,13 +137,16 @@ export default function ViewerShell360() {
   const activeHotspot =
     activeHotspots.find((item) => item.id === activeHotspotId) ?? activeHotspots[0];
 
+  // The exterior frame is the real photo on a white studio plate; the other two
+  // modes are dark generated fields. Hotspot chips flip accordingly.
+  const onLightPlate = mode === "exterior";
+
   const previewTransform = useMemo(() => {
     if (mode !== "exterior") return {};
     return {
-      transform: `perspective(1200px) rotateY(${angle}deg) rotateX(${Math.abs(angle) * 0.08}deg) translateY(${Math.abs(angle) * -0.18}px)`,
-      filter: `drop-shadow(0 36px 42px rgba(0,0,0,.42)) drop-shadow(0 0 32px ${activeColor.accent}22)`,
+      transform: `perspective(1200px) rotateY(${angle}deg) rotateX(${Math.abs(angle) * 0.08}deg)`,
     };
-  }, [activeColor.accent, angle, mode]);
+  }, [angle, mode]);
 
   return (
     <div className="rounded-[1.9rem] border border-white/10 bg-slate-950/28 p-5 md:p-6">
@@ -147,16 +156,21 @@ export default function ViewerShell360() {
             360 viewer shell
           </div>
           <h3 className="mt-3 text-3xl font-semibold tracking-[-0.05em] text-white md:text-4xl">
-            Real hotspot architecture, ready for true Tiggo assets later.
+            One real frame, inside the shell built for the other seven.
           </h3>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300 md:text-base">
-            This is the actual product shell for the future 360 experience: mode switching, angle control, colorway switching, hotspot selection, and an information panel that can survive the later handoff to real turntable frames or a real 3D model.
+            Exterior mode is now the actual official Tiggo 7 CSH render. There is exactly one
+            frame — front-left 3/4 — so the angle control is a perspective tilt on that still,
+            not frame stepping. The hotspots sit on real features of this photo and carry the
+            story until more angles arrive.
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs leading-5 text-slate-300">
           <div>Mode: {mode}</div>
-          <div>Shell state: frame-ready</div>
-          <div>Colorway: {activeColor.name}</div>
+          <div>
+            Frames: {officialCar.framesAvailable} of 8 angles · {officialCar.frameLabel}
+          </div>
+          <div>Paint: {officialCar.paint}</div>
         </div>
       </div>
 
@@ -188,22 +202,28 @@ export default function ViewerShell360() {
             })}
           </div>
 
-          <div className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-[radial-gradient(circle_at_50%_28%,rgba(117,168,255,0.22),transparent_32%),linear-gradient(180deg,rgba(7,12,24,0.92),rgba(5,10,18,0.96))] p-4 min-h-[420px]">
+          <div className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-[radial-gradient(circle_at_50%_28%,rgba(117,168,255,0.22),transparent_32%),linear-gradient(180deg,rgba(7,12,24,0.92),rgba(5,10,18,0.96))] p-4">
             <div className="pointer-events-none absolute inset-x-10 top-8 h-px bg-[linear-gradient(90deg,transparent,rgba(198,221,255,0.8),transparent)]" />
             <div className="pointer-events-none absolute bottom-8 left-1/2 h-12 w-[70%] -translate-x-1/2 rounded-full bg-sky-300/18 blur-2xl" />
-            <div className="absolute right-4 top-4 rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-200">
+            <div className="absolute right-4 top-4 z-10 rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-200">
               {mode}
             </div>
 
             <motion.div
-              key={`${mode}-${activeColor.name}`}
+              key={mode}
               initial={{ opacity: 0.3, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3 }}
-              className="relative flex min-h-[360px] items-center justify-center"
+              className="relative mx-auto w-full max-w-[560px] px-1 py-8"
               style={previewTransform}
             >
-              <div className="relative h-[280px] w-full max-w-[560px]">
+              <div
+                className={`relative aspect-[3/2] w-full overflow-hidden rounded-[1.4rem] ${
+                  onLightPlate
+                    ? "border border-slate-900/10 bg-white shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+                    : "border border-white/10 bg-slate-950/30"
+                }`}
+              >
                 <Image
                   src={modeVisuals[mode].src}
                   alt={modeVisuals[mode].alt}
@@ -223,9 +243,13 @@ export default function ViewerShell360() {
                     >
                       <span
                         className={`flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-[11px] font-medium uppercase tracking-[0.16em] transition ${
-                          active
-                            ? "border-sky-200 bg-sky-200/18 text-white shadow-[0_0_28px_rgba(117,168,255,0.35)]"
-                            : "border-white/18 bg-black/28 text-slate-200 hover:border-white/30"
+                          onLightPlate
+                            ? active
+                              ? "border-sky-400 bg-slate-900 text-white shadow-[0_0_28px_rgba(117,168,255,0.45)]"
+                              : "border-slate-900/15 bg-white/85 text-slate-700 hover:border-slate-900/30"
+                            : active
+                              ? "border-sky-200 bg-sky-200/18 text-white shadow-[0_0_28px_rgba(117,168,255,0.35)]"
+                              : "border-white/18 bg-black/28 text-slate-200 hover:border-white/30"
                         }`}
                       >
                         {hotspot.label}
@@ -253,39 +277,16 @@ export default function ViewerShell360() {
               />
               <div className="mt-2 text-xs text-slate-400">
                 {mode === "exterior"
-                  ? `Pseudo angle: ${angle}° — swap this with real frame stepping later.`
+                  ? `Perspective tilt: ${angle}° on the one available frame. This tilts the still — it does not step through angles that do not exist.`
                   : "Angle slider parks in non-exterior modes because those views become dedicated assets or camera scenes."}
               </div>
             </div>
 
             <div className="rounded-[1.5rem] border border-white/10 bg-black/20 p-4">
               <div className="mb-2 text-xs uppercase tracking-[0.18em] text-sky-100">
-                colorway switch
+                paint state
               </div>
-              <div className="grid gap-2 sm:grid-cols-3">
-                {carColors.map((color) => {
-                  const active = color.name === activeColor.name;
-                  return (
-                    <button
-                      key={color.name}
-                      onClick={() => setActiveColor(color)}
-                      className={`rounded-2xl border px-3 py-3 text-left transition ${
-                        active
-                          ? "border-sky-300/35 bg-sky-300/10"
-                          : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/8"
-                      }`}
-                    >
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="h-3.5 w-3.5 rounded-full border border-white/60"
-                          style={{ background: color.tone }}
-                        />
-                        <span className="text-sm text-white">{color.name}</span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <PaintStatus />
             </div>
           </div>
         </div>
@@ -326,7 +327,11 @@ export default function ViewerShell360() {
           </div>
 
           <div className="mt-6 rounded-[1.5rem] border border-dashed border-white/12 bg-slate-950/30 p-4 text-xs leading-6 text-slate-400">
-            This shell is the architectural piece we needed. Once real turntable frames or a 3D model arrive, we only swap the rendering/input layer — the mode navigation, hotspot panel, and information flow already exist.
+            One frame in, seven to go: front, front-right 3/4, side, rear 3/4, rear and the far
+            side are still missing. Drop normalised frames into
+            <span className="text-slate-300"> public/assets/tiggo/turntable/</span> under the
+            naming scheme in docs/asset-ingestion-guide.md and this shell can step through them
+            without a redesign.
           </div>
         </div>
       </div>

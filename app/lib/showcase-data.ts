@@ -2,7 +2,8 @@ export type CarColor = {
   name: string;
   tone: string;
   accent: string;
-  image: string;
+  /** Official render for this paint, or null when no real asset exists yet. */
+  image: string | null;
   note: string;
 };
 
@@ -23,30 +24,55 @@ export type Mode = {
   gradient: string;
 };
 
+/**
+ * The one real car asset on the site: an official Chery Tiggo 7 CSH render the
+ * user supplied (front-left 3/4 view, silver paint, green "TIGGO 7 | CSH" plate).
+ * The file in `raw/` is used as-is — no crop, no cut-out, no vector trace — so it
+ * sits on a white studio plate wherever it is shown. See
+ * `public/assets/tiggo/reference/asset-notes.md` for provenance.
+ *
+ * There is exactly one frame. Nothing here implies a turntable.
+ */
+export const officialCar = {
+  src: "/assets/tiggo/raw/tiggo-7-csh-official-front-left.jpg",
+  width: 930,
+  height: 620,
+  paint: "Silver · official render",
+  swatch: "linear-gradient(135deg, #f6f8fb, #8d949e)",
+  /** Glow accent for the stage rig. */
+  accent: "#9dc2ff",
+  frameLabel: "front-left 3/4",
+  framesAvailable: 1,
+  alt: "Official Chery Tiggo 7 CSH render in silver, front-left three-quarter view, with the green TIGGO 7 | CSH plate",
+  source: "User-supplied 2026-12-24; source page unstated.",
+} as const;
+
+/**
+ * The three colourways in the brief. None of them has an official render yet,
+ * so `image` is null for all three and the remote PNG hot-links that used to
+ * live here are gone. Colour switching returns when real per-colour renders do.
+ */
 export const carColors: CarColor[] = [
   {
     name: "Khaki White",
     tone: "#e7ebf5",
     accent: "#9dc2ff",
-    image:
-      "https://cheryofficial.com.my/wp-content/uploads/2025/11/tiggo-7-phev-white.png",
-    note: "Cleanest proportions. Best for premium hero work.",
+    image: null,
+    note: "Pale cool white. Named in the brief; no official render yet.",
   },
   {
     name: "Phantom Grey",
     tone: "#727b87",
     accent: "#7ef0db",
-    image:
-      "https://cheryofficial.com.my/wp-content/uploads/2025/11/tiggo-7-phev-grey.png",
-    note: "Most practical mood. Better for tech-forward darker scenes.",
+    image: null,
+    note: "Mid graphite grey. Named in the brief; no official render yet.",
   },
   {
     name: "Bloodstone Red",
     tone: "#a7122b",
     accent: "#ff74b2",
-    image:
-      "https://cheryofficial.com.my/wp-content/uploads/2025/11/tiggo-7-phev-red.png",
-    note: "Best for poster energy and high-drama campaign sections.",
+    image: null,
+    note: "Deep red campaign colour. Named in the brief; no official render yet.",
   },
 ];
 
@@ -79,7 +105,7 @@ export const showcaseModes: Mode[] = [
     ],
     bullets: [
       "Best homepage thesis",
-      "Strong color-switching story",
+      "Built on the real official render",
       "Feels premium enough for a public demo",
     ],
     gradient:

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 
 import ChapterPage from "@/app/components/chapter-page";
 import AssetHeroCard from "@/app/components/asset-hero-card";
+import CarPlate from "@/app/components/car-plate";
 import ChapterNextNav from "@/app/components/chapter-next-nav";
-import { showcaseModes } from "@/app/lib/showcase-data";
+import { officialCar, showcaseModes } from "@/app/lib/showcase-data";
 
 export const metadata: Metadata = {
   title: "Roadtrip | Tiggo 7 PHEV Motion Lab",
@@ -44,7 +45,27 @@ export default function RoadtripPage() {
       sectionBody="This chapter proves the project can feel more like your taste and less like a generic imported tech site. It holds the family-roadtrip stories, local tone, and warmer palette without losing the premium shell."
       vibe="roadtrip"
     >
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <CarPlate
+          badge={`Official render · ${officialCar.frameLabel}`}
+          caption={`${officialCar.alt}. Shown as supplied — ${officialCar.source}`}
+        />
+        <div className="rounded-[1.5rem] border border-white/10 bg-black/20 p-5">
+          <div className="text-xs uppercase tracking-[0.18em] text-sky-200">
+            The car on this chapter
+          </div>
+          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white">
+            Same one render, warm light behind it.
+          </h3>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            The roadtrip chapter had no car on it before — only generated backdrops. It now
+            carries the real render, with the sunset field kept as the atmosphere around it.
+            Family-route copy below is unchanged.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
         {roadtripCards.map((card) => (
           <div
             key={card.title}

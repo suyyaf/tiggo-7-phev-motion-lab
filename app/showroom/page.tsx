@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 
 import ChapterPage from "@/app/components/chapter-page";
 import AssetHeroCard from "@/app/components/asset-hero-card";
+import CarPlate from "@/app/components/car-plate";
 import ChapterNextNav from "@/app/components/chapter-next-nav";
-import { chapterCards, featureColumns, heroStats, showcaseModes } from "@/app/lib/showcase-data";
+import { chapterCards, featureColumns, heroStats, officialCar, showcaseModes } from "@/app/lib/showcase-data";
 
 export const metadata: Metadata = {
   title: "Showroom | Tiggo 7 PHEV Motion Lab",
@@ -27,10 +28,39 @@ export default function ShowroomPage() {
       stats={heroStats}
       bullets={mode.bullets}
       sectionTitle="Showroom gallery logic"
-      sectionBody="This route is where the flagship polished version grows up: stronger prestige framing, cleaner visual hierarchy, and room for the eventual real 360 or hotspot reveal without forcing the whole site into one mood."
+      sectionBody="This route is where the flagship polished version grows up: stronger prestige framing, cleaner visual hierarchy, and the real official render in the lightbox slot where the concept stills used to sit."
       vibe="showroom"
     >
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <CarPlate
+          priority
+          badge={`Official render · ${officialCar.frameLabel}`}
+          caption={`${officialCar.alt}. Shown as supplied — ${officialCar.source}`}
+        />
+        <div className="rounded-[1.5rem] border border-white/10 bg-black/20 p-5">
+          <div className="text-xs uppercase tracking-[0.18em] text-sky-200">The real car</div>
+          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white">
+            One official render, on show as-is.
+          </h3>
+          <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-300">
+            <li>{officialCar.width}×{officialCar.height} JPEG, front-left 3/4, silver paint, green TIGGO 7 | CSH plate.</li>
+            <li>
+              No cut-out and no vector trace: the studio-white background is presented as a white
+              plate rather than faked away.
+            </li>
+            <li>
+              It replaces the remote cheryofficial.com.my stills this page used to hot-link, and
+              the three colourway buttons that had no renders behind them.
+            </li>
+            <li>
+              One frame is a still, not a turntable. Side, rear, top and far-side angles are
+              still missing.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {chapterCards.map((card) => (
           <Link
             key={card.id}
