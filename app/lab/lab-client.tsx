@@ -27,7 +27,7 @@ export default function LabClientPage() {
       stats={mode.stats}
       bullets={mode.bullets}
       sectionTitle="Interaction proof"
-      sectionBody="This chapter is the systems proof. It shows the project can support component choreography, 3D prep, and the controls that make the whole showcase feel like a real UI system instead of only a polished landing page."
+      sectionBody="This chapter is the systems proof. It shows the project can support component choreography, a stylized 3D car stage, and the controls that make the whole showcase feel like a real UI system instead of only a polished landing page."
       vibe="lab"
     >
       <div className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
@@ -104,10 +104,10 @@ export default function LabClientPage() {
         <HeroStage3D accent={carColors[0].accent} modeTitle={mode.title} />
         <div className="rounded-[1.75rem] border border-white/9 bg-slate-950/30 p-5">
           <div className="mb-3 inline-flex rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.18em] text-sky-100">
-            3D / 360 prep
+            3D / 360 stage
           </div>
           <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white">
-            We do have real 3D UI capability now.
+            The 3D stage runs on a code-built, stylized model.
           </h3>
           <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-300">
             {threeDPrep.map((item) => (
@@ -124,7 +124,7 @@ export default function LabClientPage() {
         <AssetHeroCard
           src="/assets/tiggo/lab-grid.svg"
           title="Systems grid asset"
-          caption="A generated reusable background for control surfaces, mode cards, HUD panels, and 360-readiness sections."
+          caption="A generated reusable background for control surfaces, mode cards, HUD panels, and the 3D stage section."
         />
         <AssetHeroCard
           src="/assets/tiggo/cockpit-hud.svg"

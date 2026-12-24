@@ -84,7 +84,7 @@ export default function Home() {
               "One flagship home before the experiments",
               "Colorful without drifting into random Dribbble noise",
               "Product UI proof, not just hero glamour",
-              "Built in a stack that can grow into real chapters and 3D later",
+              "A 3D car stage built from the real render's proportions",
             ].map((item) => (
               <div
                 key={item}
@@ -394,7 +394,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-2xl text-sm leading-6 text-slate-400 md:text-base">
-              The point of this stack is reuse: a shared shell, reusable motion patterns, and room for real 3D only when it genuinely improves the story.
+              The point of this stack is reuse: a shared shell, reusable motion patterns, and a 3D stage that runs on a stylized model built in code.
             </p>
           </div>
 
@@ -472,10 +472,10 @@ export default function Home() {
             <HeroStage3D accent={officialCar.accent} modeTitle={activeMode.title} />
             <div className="rounded-[1.75rem] border border-white/9 bg-slate-950/30 p-5">
               <div className="mb-3 inline-flex rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.18em] text-sky-100">
-                3D / 360 prep
+                3D / 360 stage
               </div>
               <h3 className="text-2xl font-semibold tracking-[-0.04em] text-white">
-                We do have real 3D UI capability now.
+                A working 3D stage. The model is stylized, not official.
               </h3>
               <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-300">
                 {threeDPrep.map((item) => (
@@ -489,7 +489,7 @@ export default function Home() {
           </div>
 
           <div className="mt-8 rounded-[1.8rem] border border-dashed border-white/12 bg-slate-950/25 p-5 text-sm leading-7 text-slate-300 md:p-6">
-            <strong className="text-white">Next upgrades:</strong> real multi-route chapters, interior hotspot storytelling, cleaner chapter-to-chapter transitions, a genuine 360 frame system, and React Three Fiber only for the sections that truly earn spatial depth.
+            <strong className="text-white">Next upgrades:</strong> a licensed model to replace the stylized stage car, interior hotspot storytelling, cleaner chapter-to-chapter transitions, and a genuine turntable frame set for the 360 viewer.
           </div>
         </div>
       </section>

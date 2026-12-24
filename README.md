@@ -17,7 +17,9 @@ The current version includes:
 
 - the real official Tiggo 7 CSH render as the hero and chapter still (one frame,
   shown as supplied on a white studio plate)
-- animated hero section
+- an animated hero section
+- a 3D car stage on `/`, `/cockpit` and `/lab` — a stylized procedural model
+  built in code from the official render's proportions (see Notes)
 - the 360 viewer shell, with exterior mode carrying the real render and hotspots
   pinned to real features of the photo, plus the pseudo-angle tilt on that still
 - grounded spec cards from public Chery Malaysia pages and brochure data
@@ -39,6 +41,7 @@ The remote `cheryofficial.com.my` PNG hot-links that used to power it are gone.
 - Tailwind CSS 4
 - Framer Motion
 - TypeScript
+- Three.js + React Three Fiber + drei (the 3D car stage)
 
 ## Run locally
 
@@ -65,16 +68,22 @@ npm start
   (`app/components/car-plate.tsx`) instead of cutting the car out.
 - The “360” viewer is not a true frame-by-frame spin. There is one frame; the
   angle slider is a CSS perspective tilt on that still, and the UI says so.
-- `app/components/hero-stage-3d.tsx` is still a stylized concept stage built from
-  primitives, not Tiggo geometry. 2D comes before 3D here.
-- A future version can upgrade to real turntable frames (`turntable/`) or a
-  3D/WebGL scene.
+- `app/components/tiggo-model-geometry.ts` builds the 3D car in code: a lofted
+  body from 14-point cross-sections, separate glass patches, wheels with lathe
+  tyres and modelled rims, arch liners and lips, grille, lamps and trim. About
+  54k triangles. `app/components/hero-stage-3d.tsx` is the stage: local
+  lightformers for reflections, a shadow-casting key light, orbit controls. No
+  HDRI, font or mesh is fetched at runtime.
+- That model is **stylized**. Its proportions (4.5 m long, 1.86 m wide, 1.70 m
+  tall, 2.67 m wheelbase, 18" wheels) are read off the official render; it is
+  not official Tiggo geometry and not a licensed asset. The stage UI says so.
+- When a licensed GLB model exists, it drops into the same stage slot.
 
 ## Possible next upgrades
 
 - real multi-chapter navigation
 - interior hotspot scenes
 - proper 360 sprite or video turntable
-- React Three Fiber feature chapter
+- a licensed Tiggo 7 model in place of the stylized stage car
 - Vercel deployment with GitHub auto-deploy
 - Auto-deploy probe marker: 2026-10-24 15:43 MYT

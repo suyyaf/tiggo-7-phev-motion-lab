@@ -38,6 +38,23 @@ source for every ingested image).
   `cheryofficial.com.my` hot-link it replaced. The permission call belongs to the
   repo owner.
 
+## 3D stage model (not an ingested asset)
+
+- **What:** `app/components/tiggo-model-geometry.ts` — a procedural, stylized
+  Tiggo 7 PHEV built in code (lofted body, separate glass, wheels, grille,
+  lamps, trim; ~54k triangles).
+- **Where it came from:** our own code. Proportions were measured off
+  `raw/tiggo-7-csh-official-front-left.jpg`; no mesh, texture or HDRI was
+  downloaded, so there is no third-party model licence to record.
+- **Sourcing check (2026-12-25):** poly.pizza / Quaternius publish CC0 cars, but
+  they are low-poly toy assets; 3dexport's Chery Tiggo 7 models are paid;
+  Sketchfab has a CC-BY "Chery Tiggo 7 Pro Black" that needs an account to
+  download and is a different variant. Nothing under a permissive licence
+  matched, so the procedural route was chosen.
+- **Status:** used on `/`, `/cockpit` and `/lab` via
+  `app/components/hero-stage-3d.tsx`. Labelled in the UI as stylized, not
+  official Tiggo geometry.
+
 ## `turntable/`
 
 Empty. Still missing: front, front-right 3/4, side, rear 3/4, rear and the far

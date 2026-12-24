@@ -27,23 +27,23 @@ export default function CockpitPage() {
       palette={mode.palette}
       stats={mode.stats}
       bullets={mode.bullets}
-      sectionTitle="3D cockpit prep"
-      sectionBody="This route is where spatial UI starts to matter. Even before a real car model arrives, the structure is ready for a dashboard-like 3D object, orbit controls, hotspot reveals, and future camera choreography."
+      sectionTitle="3D cockpit stage"
+      sectionBody="This route is where spatial UI starts to matter. The stage renders a stylized procedural model of the car, proportioned from the official render — not official Tiggo geometry — so orbit controls, hotspot reveals and future camera choreography are already exercised."
       vibe="cockpit"
     >
       <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <HeroStage3D accent={carColors[1].accent} modeTitle={mode.title} />
         <div className="rounded-[1.5rem] border border-white/10 bg-black/20 p-5">
           <div className="text-xs uppercase tracking-[0.18em] text-sky-200">
-            3D readiness
+            3D status
           </div>
           <h3 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-white">
-            Ready for a real 360 or model-driven scene.
+            The stage runs a stylized model, not the official car.
           </h3>
           <ul className="mt-4 grid gap-3 text-sm leading-6 text-slate-300">
-            <li>React Three Fiber is already installed and working.</li>
-            <li>This route is the natural home for the future real 360 object.</li>
-            <li>Next upgrade path: hotspot pins, dashboard overlays, and animated mode transitions.</li>
+            <li>The model on the left is built in code from the official render&apos;s proportions — stylized, not official Tiggo geometry.</li>
+            <li>React Three Fiber, drei and Three.js are installed and rendering on this route.</li>
+            <li>A licensed GLB model replaces it later without changing the stage.</li>
           </ul>
         </div>
       </div>
@@ -61,7 +61,7 @@ export default function CockpitPage() {
         <AssetHeroCard
           src="/assets/tiggo/lab-grid.svg"
           title="Systems grid"
-          caption="Useful as a background or feature panel for future control surfaces, charging diagrams, and the 360 readiness layer."
+          caption="Useful as a background or feature panel for future control surfaces, charging diagrams, and the 3D stage."
         />
       </div>
 

@@ -1,7 +1,22 @@
 # Tiggo 7 PHEV Asset Ingestion Guide
 
-This project now has a real 360 viewer shell and a stylized 3D concept-car stage.
+This project now has a real 360 viewer shell and a stylized 3D car stage.
 To turn it into a true Tiggo viewer, we need real source assets.
+
+## The 3D stage model (no external asset)
+
+`/` , `/cockpit` and `/lab` render `app/components/tiggo-model-geometry.ts`: a
+procedural, stylized Tiggo 7 PHEV built in code from the official render's
+proportions (4.5 m × 1.86 m × 1.70 m, 2.67 m wheelbase, 18" wheels, ~54k
+triangles). No mesh, texture, HDRI or font is fetched at runtime and no
+third-party model is committed — the geometry is our own code, so no third-party
+licence applies.
+
+If a **licensed** model arrives (CC0 / permissive / owner-commissioned; never
+CC-BY-NC for this public repo), it replaces the procedural model inside
+`app/components/hero-stage-3d.tsx` and keeps the same stage, lighting and orbit
+controls. Record its source and licence in
+`public/assets/tiggo/reference/asset-notes.md` first.
 
 ## Status — what has actually landed
 

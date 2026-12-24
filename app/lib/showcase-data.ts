@@ -311,7 +311,7 @@ export const chapterCards = [
     id: "chapter-lab",
     title: "Lab chapter",
     subtitle: "controls + interactions",
-    text: "The UI systems chapter: toggles, buttons, chips, and the 3D prep block for future 360 work.",
+    text: "The UI systems chapter: toggles, buttons, chips, and the stylized 3D car stage.",
     href: "/lab",
   },
 ] as const;
@@ -336,8 +336,8 @@ export const microInteractions = [
 ] as const;
 
 export const threeDPrep = [
-  "We now have React Three Fiber + drei in the stack.",
-  "That means yes: we have real 3D UI capability for 360 prep.",
-  "Current 3D block is a concept placeholder scene, not the actual Tiggo geometry yet.",
-  "To make a true 360, we still need turntable frames or a usable 3D model.",
+  "The stage renders a procedural Three.js model of the Tiggo 7 PHEV, proportioned from the official render.",
+  "It is stylized — not official Tiggo geometry, and not a licensed model.",
+  "React Three Fiber, drei and Three.js drive the scene; geometry, lighting and reflections are all local.",
+  "When a licensed GLB model exists, it drops into the same stage slot.",
 ] as const;
