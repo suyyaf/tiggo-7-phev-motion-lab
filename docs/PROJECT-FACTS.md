@@ -86,11 +86,14 @@ session, so new facts land here first.
   (three 0.186 fallback to PCF).
 - 2026-12-24 baseline: lint 0 problems, build clean, five routes at 1280×900 and
   390×844, no console errors, no overflow.
-- `npm run build` on Next 16.4.3 stops once with a security-advisory nudge and
-  continues on the second run. The advisory is still open — the dependency
-  upgrade is the owner's call.
-- The nav "Live" / "Deploy" links point at
-  `https://tiggo-7-phev-motion-lab.vercel.app`, which answered HTTP 200 on
-  2026-12-24. It serves an **older** build: the work in this repo has not been
-  pushed or deployed since.
-- Local commits only. Vercel state for this repo is otherwise unrecorded.
+- **2026-12-25 dependency upgrade:** `next` 16.4.3 → 16.5.3 plus `npm audit fix`
+  took `npm audit` from 10 vulnerabilities (1 critical `cross-spawn`, 9 moderate in the
+  `@typescript-eslint` chain) to **0**. `npm run build` now completes in a single run
+  with no security-advisory nudge. Re-verified in headless Chromium at 1280×900 and
+  390×844: five routes, 0 console errors, 0 console warnings, 0 horizontal overflow,
+  `data-model-triangles` 54064 on `/`, `/cockpit`, `/lab` only, and clipped screenshots
+  of the stage at both widths show the car rendered and uncropped. `eslint-config-next`
+  is still on 16.4.3 (not a security issue; left as-is).
+- The nav "Live" / "Deploy" links point at https://tiggo-7-phev-motion-lab.vercel.app.
+  **Push to `main` auto-deploys** — observed 2026-12-25, the site picked up the push
+  within ~40 s and all five routes answered 200 with the new stage.
