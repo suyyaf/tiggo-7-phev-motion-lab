@@ -32,16 +32,16 @@ A motion-first concept showcase for the Chery Tiggo 7 PHEV. It explores several 
 - `app/layout.tsx` — Geist / Geist Mono via `next/font/google`, metadata
 - `app/template.tsx` — Framer Motion route transition keyed on `usePathname()`; every navigation remounts the page
 - `app/components/chapter-page.tsx` — shared chapter shell (`vibe` variants: showroom, cockpit, roadtrip, lab)
-- `app/components/` — `top-nav`, `chapter-next-nav`, `asset-hero-card`, `hero-stage-3d` (React Three Fiber + drei), `viewer-shell-360` (still-image hotspots)
+- `app/components/` — `top-nav`, `chapter-next-nav`, `asset-hero-card`, `car-plate` (photo on a white studio plate), `paint-status` (pending colourway list), `hero-stage-3d` (React Three Fiber + drei, client-only), `tiggo-stage-scene` (the R3F scene), `tiggo-model-geometry` (the procedural car), `viewer-shell-360` (still-image hotspots)
 - `app/lib/showcase-data.ts` — single source for colours, hero stats, modes, chapter cards, feature columns, lab copy
-- `public/assets/tiggo/` — four SVG backdrops actually referenced; `raw/`, `reference/`, `turntable/`, `interior/` exist but are empty ingestion targets
+- `public/assets/tiggo/` — four SVG backdrops actually referenced; `raw/` holds the one real car render, `reference/asset-notes.md` records its provenance; `turntable/` and `interior/` are still empty targets
 - `docs/asset-ingestion-guide.md` — the asset pipeline contract
 
 ## Assets: real versus placeholder
 
-Real: the four route backdrops (`showroom-aura.svg`, `cockpit-hud.svg`, `roadtrip-sunrise.svg`, `lab-grid.svg`), the layout, the transitions, the interactive controls, and the spec copy. Car colour images are remote `cheryofficial.com.my` PNG URLs held in `showcase-data.ts` and rendered through `next/image` with `unoptimized`.
+Real: the four route backdrops (`showroom-aura.svg`, `cockpit-hud.svg`, `roadtrip-sunrise.svg`, `lab-grid.svg`), the layout, the transitions, the interactive controls, and the spec copy. The one car asset is `public/assets/tiggo/raw/tiggo-7-csh-official-front-left.jpg` — an official Tiggo 7 CSH render (930 × 620, silver paint), presented as-is on a white studio plate via `app/components/car-plate.tsx`. It replaced the remote `cheryofficial.com.my` PNG hot-links; `carColors[*].image` is `null` for all three colourways and `paint-status.tsx` lists them as pending.
 
-Placeholder: the hero "tilt" is a CSS `perspective`/`rotateY` transform on a flat still, not a turntable; `hero-stage-3d.tsx` composes a stylized car from `RoundedBox` primitives, not Tiggo geometry; `viewer-shell-360.tsx` overlays hotspots on stills. There are no turntable frames or 3D car model in the repo.
+Placeholder: the hero tilt on `/` and the angle slider on `/cockpit` are CSS `perspective`/`rotateY` transforms on that one still, not a turntable; `viewer-shell-360.tsx` overlays hotspots on the same still. The 3D stage on `/`, `/cockpit` and `/lab` is a **procedural stylized model** — `tiggo-model-geometry.ts` (lofted body, glass, wheels, lamps; 54,064 triangles) rendered by `tiggo-stage-scene.tsx` and loaded client-only through `hero-stage-3d.tsx` (`next/dynamic({ ssr: false })`, because three's material constructors trip Next 16's `cacheComponents` prerender). It is built in code from the render's proportions: not official Tiggo geometry, not a licensed asset, and labelled "Stylized 3D model" on the stage. There are no turntable frames and no sourced car model in the repo. `docs/PROJECT-FACTS.md` records the decisions and the measured triangle count.
 
 The ingestion guide is the authority for new assets: `public/assets/tiggo/{raw,reference,turntable,interior}/`, the `frame-000-front-left.png` naming scheme, equal canvas sizes, centred car, and recording the source URL. Nothing loads `turntable/` yet — do not describe it as working.
 
@@ -73,6 +73,8 @@ npm run lint    # eslint (eslint-config-next)
 
 ## Git
 
-Small focused commits; docs (`README.md`, `docs/asset-ingestion-guide.md`) land in the same commit as the code they describe. Never commit or push without explicit approval in the current session, and resolve a dirty tree before starting new work. No deployment is recorded for this repo; if one is ever connected, treat push as release and confirm that first.
+Small focused commits; docs (`README.md`, `docs/PROJECT-FACTS.md`, `docs/asset-ingestion-guide.md`) land in the same commit as the code they describe. Never commit or push without explicit approval in the current session, and resolve a dirty tree before starting new work.
 
-**Unverified:** current Chery spec figures, whether the remote car-image URLs still resolve, whether the Vercel deployment is live (no URL recorded here), and whether `npm run build` passes today — it was not run when this file was written.
+The repo is linked to a Vercel project (`tiggo-7-phev-motion-lab`, `prj_Vlt0s7x02ooe8wC5AU0B3g7a21fC`, `.vercel/project.json`). The nav's "Live"/"Deploy" links point at https://tiggo-7-phev-motion-lab.vercel.app, which answers HTTP 200 and serves an older build when the repo is ahead of `origin/main` — so pushing is what makes the site current. Treat push as release and confirm it first.
+
+**Unverified:** current Chery spec figures; and whether pushing to `main` auto-deploys or the Vercel project needs `vercel deploy`. `npm run build` passes as of 2026-12-25 (`npm run lint` 0 problems; the first build run stops on Next 16.4.3's security-advisory nudge and the retry completes — that advisory is still open).
